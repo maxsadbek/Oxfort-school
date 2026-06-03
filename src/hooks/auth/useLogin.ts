@@ -3,11 +3,11 @@ import { useNavigate } from '@tanstack/react-router'
 import type { ApiError } from '@/api/client'
 import { loginService } from '@/api/service/auth/auth.service'
 import type { LoginRequest, LoginResponse } from '@/api/service/auth/auth.type'
-import { saveAuthUserHint } from '@/lib/auth-user-hint'
-import { getDefaultRouteForRole, normalizeUserRole } from '@/lib/auth-role'
-import { queueLoginSuccessToast } from '@/lib/login-feedback'
-import useUserStore, { type UserInfo } from '@/stores/userStore'
 import { useAuthStore } from '@/stores/auth-store'
+import useUserStore, { type UserInfo } from '@/stores/userStore'
+import { getDefaultRouteForRole, normalizeUserRole } from '@/lib/auth-role'
+import { saveAuthUserHint } from '@/lib/auth-user-hint'
+import { queueLoginSuccessToast } from '@/lib/login-feedback'
 
 type UseLoginOptions = {
   redirectTo?: string
@@ -16,7 +16,11 @@ type UseLoginOptions = {
 export const useLogin = ({ redirectTo }: UseLoginOptions = {}) => {
   const navigate = useNavigate()
 
-  return useMutation<LoginResponse & { status?: number }, ApiError, LoginRequest>({
+  return useMutation<
+    LoginResponse & { status?: number },
+    ApiError,
+    LoginRequest
+  >({
     mutationFn: async (credentials) => {
       const response = await loginService(credentials)
       return { ...response, status: 200 }
@@ -33,19 +37,17 @@ export const useLogin = ({ redirectTo }: UseLoginOptions = {}) => {
       localStorage.setItem('user', JSON.stringify(storedUser))
       saveAuthUserHint(storedUser)
 
-      sessionStorage.setItem('linguapro_user', JSON.stringify(storedUser))
-      sessionStorage.setItem('linguapro_access_token', data.tokens.access)
+      sessionStorage.setItem('oxfortschool_user', JSON.stringify(storedUser))
+      sessionStorage.setItem('oxfortschool_access_token', data.tokens.access)
 
       useUserStore.getState().actions.setUserToken({
         accessToken: data.tokens.access,
         refreshToken: data.tokens.refresh,
       })
-      useUserStore
-        .getState()
-        .actions.setUserInfo({
-          ...storedUser,
-          roles: [normalizedRole ?? String(data.user.role)], // Set roles array for useAuthCheck hook
-        } as unknown as UserInfo)
+      useUserStore.getState().actions.setUserInfo({
+        ...storedUser,
+        roles: [normalizedRole ?? String(data.user.role)], // Set roles array for useAuthCheck hook
+      } as unknown as UserInfo)
 
       // Sync with useAuthStore
       useAuthStore.getState().auth.setUser({
@@ -59,11 +61,21 @@ export const useLogin = ({ redirectTo }: UseLoginOptions = {}) => {
       let to = redirectTo || getDefaultRouteForRole(normalizedRole)
 
       if (redirectTo) {
-        if (normalizedRole === 'teacher' && !redirectTo.startsWith('/teacher-dashboard')) {
+        if (
+          normalizedRole === 'teacher' &&
+          !redirectTo.startsWith('/teacher-dashboard')
+        ) {
           to = getDefaultRouteForRole(normalizedRole)
-        } else if (normalizedRole === 'student' && !redirectTo.startsWith('/student')) {
+        } else if (
+          normalizedRole === 'student' &&
+          !redirectTo.startsWith('/student')
+        ) {
           to = getDefaultRouteForRole(normalizedRole)
-        } else if (normalizedRole === 'admin' && (redirectTo.startsWith('/teacher-dashboard') || redirectTo.startsWith('/student'))) {
+        } else if (
+          normalizedRole === 'admin' &&
+          (redirectTo.startsWith('/teacher-dashboard') ||
+            redirectTo.startsWith('/student'))
+        ) {
           to = getDefaultRouteForRole(normalizedRole)
         }
       }

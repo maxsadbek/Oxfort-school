@@ -29,7 +29,7 @@ type Announcement = {
   createdAt: string
 }
 
-const announcementsStorageKey = 'linguapro_announcements'
+const announcementsStorageKey = 'oxfortschool_announcements'
 
 const defaultAnnouncements: Announcement[] = [
   {

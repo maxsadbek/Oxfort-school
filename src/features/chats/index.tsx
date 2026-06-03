@@ -206,7 +206,7 @@ export function Chats() {
           {/* Left Side - Chat List */}
           <div className='flex w-full flex-col gap-4 border-r border-border/50 pr-0 md:w-80 md:pr-2 lg:w-96'>
             <ChatListHeader
-              title='Lingua Chat'
+              title='Oxfort School Chat'
               count={chatList.length}
               searchValue={search}
               onSearchChange={setSearch}

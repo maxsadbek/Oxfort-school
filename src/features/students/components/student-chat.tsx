@@ -1,21 +1,21 @@
-import { useState, useRef, type FormEvent } from 'react'
-// import { format } from 'date-fns'
+import { useRef, useState, type FormEvent } from 'react'
 import {
-  Search as SearchIcon,
-  Send,
+  ArrowLeft,
+  ImagePlus,
+  MessagesSquare,
   MoreVertical,
   Paperclip,
-  ImagePlus,
   Plus,
-  MessagesSquare,
-  ArrowLeft,
+  Search as SearchIcon,
+  Send,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
-  useStudentConversations,
-  useStudentConversationMessages,
   useSendStudentMessage,
+  useStudentConversationMessages,
+  useStudentConversations,
 } from '@/hooks/student/useStudentMessages'
+// import { format } from 'date-fns'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -29,18 +29,24 @@ export function StudentChat() {
   const [mobileShowChat, setMobileShowChat] = useState(false)
   const [messageText, setMessageText] = useState('')
   const [search, setSearch] = useState('')
-  const [activeCategory, setActiveCategory] = useState<'all' | 'admin' | 'teacher'>('all')
+  const [activeCategory, setActiveCategory] = useState<
+    'all' | 'admin' | 'teacher'
+  >('all')
 
   const imageInputRef = useRef<HTMLInputElement | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const scrollRef = useRef<HTMLDivElement | null>(null)
 
   const filteredConversations = conversations.filter((c) => {
-    const matchesSearch = c.participant.toLowerCase().includes(search.toLowerCase())
+    const matchesSearch = c.participant
+      .toLowerCase()
+      .includes(search.toLowerCase())
     if (activeCategory === 'all') return matchesSearch
-    
+
     // Simple logic for categories: if name contains 'Support' or 'Bot', it's admin
-    const isAdmin = c.participant.toLowerCase().includes('support') || c.participant.toLowerCase().includes('bot')
+    const isAdmin =
+      c.participant.toLowerCase().includes('support') ||
+      c.participant.toLowerCase().includes('bot')
     if (activeCategory === 'admin') return matchesSearch && isAdmin
     if (activeCategory === 'teacher') return matchesSearch && !isAdmin
     return matchesSearch
@@ -76,7 +82,7 @@ export function StudentChat() {
                 <MessagesSquare size={18} />
               </div>
               <h2 className='text-lg font-semibold text-foreground'>
-                Lingua Chat
+                Oxfort School Chat
               </h2>
             </div>
           </div>
@@ -96,11 +102,17 @@ export function StudentChat() {
             <div className='flex gap-2'>
               <Button
                 variant={activeCategory === 'teacher' ? 'default' : 'outline'}
-                className='flex-1 h-9 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all'
+                className='h-9 flex-1 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all'
                 onClick={() => {
                   setActiveCategory('teacher')
                   // Auto-select first teacher if available
-                  const firstTeacher = conversations.find(c => !(c.participant.toLowerCase().includes('support') || c.participant.toLowerCase().includes('bot')))
+                  const firstTeacher = conversations.find(
+                    (c) =>
+                      !(
+                        c.participant.toLowerCase().includes('support') ||
+                        c.participant.toLowerCase().includes('bot')
+                      )
+                  )
                   if (firstTeacher) setSelectedConvoId(firstTeacher.id)
                 }}
               >
@@ -108,11 +120,15 @@ export function StudentChat() {
               </Button>
               <Button
                 variant={activeCategory === 'admin' ? 'default' : 'outline'}
-                className='flex-1 h-9 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all'
+                className='h-9 flex-1 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all'
                 onClick={() => {
                   setActiveCategory('admin')
                   // Auto-select admin/support if available
-                  const admin = conversations.find(c => c.participant.toLowerCase().includes('support') || c.participant.toLowerCase().includes('bot'))
+                  const admin = conversations.find(
+                    (c) =>
+                      c.participant.toLowerCase().includes('support') ||
+                      c.participant.toLowerCase().includes('bot')
+                  )
                   if (admin) setSelectedConvoId(admin.id)
                 }}
               >
@@ -165,7 +181,7 @@ export function StudentChat() {
               </button>
             ))}
             {filteredConversations.length === 0 && (
-              <div className='p-8 text-center text-muted-foreground text-sm'>
+              <div className='p-8 text-center text-sm text-muted-foreground'>
                 No conversations found
               </div>
             )}
@@ -227,7 +243,7 @@ export function StudentChat() {
 
             {/* Messages Area */}
             <ScrollArea className='flex-1 bg-muted/5 p-4 lg:p-6'>
-              <div className='flex flex-col gap-4 max-w-4xl mx-auto'>
+              <div className='mx-auto flex max-w-4xl flex-col gap-4'>
                 <div className='mx-auto rounded-full bg-muted/80 px-4 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase'>
                   Today
                 </div>
@@ -252,7 +268,7 @@ export function StudentChat() {
                     </div>
                     <span
                       className={cn(
-                        'text-[10px] font-medium text-muted-foreground px-1',
+                        'px-1 text-[10px] font-medium text-muted-foreground',
                         msg.sender === 'student' ? 'text-right' : 'text-left'
                       )}
                     >
@@ -265,12 +281,12 @@ export function StudentChat() {
             </ScrollArea>
 
             {/* Telegram-style Input Area */}
-            <div className='p-4 bg-background/50 border-t'>
+            <div className='border-t bg-background/50 p-4'>
               <form
                 onSubmit={handleSendMessage}
-                className='flex items-end gap-2 max-w-4xl mx-auto'
+                className='mx-auto flex max-w-4xl items-end gap-2'
               >
-                <div className='flex-1 flex items-end gap-1 bg-card border rounded-[26px] px-2 py-1.5 shadow-sm transition-all focus-within:ring-1 focus-within:ring-rose-500/20'>
+                <div className='flex flex-1 items-end gap-1 rounded-[26px] border bg-card px-2 py-1.5 shadow-sm transition-all focus-within:ring-1 focus-within:ring-rose-500/20'>
                   <Button
                     type='button'
                     variant='ghost'
@@ -280,11 +296,11 @@ export function StudentChat() {
                   >
                     <Paperclip size={20} />
                   </Button>
-                  
+
                   <textarea
                     rows={1}
                     placeholder='Message...'
-                    className='flex-1 min-h-[40px] max-h-48 resize-none bg-transparent border-none py-2.5 px-2 text-sm focus:ring-0 focus:outline-none placeholder:text-muted-foreground/50'
+                    className='max-h-48 min-h-[40px] flex-1 resize-none border-none bg-transparent px-2 py-2.5 text-sm placeholder:text-muted-foreground/50 focus:ring-0 focus:outline-none'
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
                     onKeyDown={(e) => {
@@ -315,8 +331,9 @@ export function StudentChat() {
                   type='submit'
                   size='icon'
                   className={cn(
-                    'h-12 w-12 shrink-0 rounded-full bg-rose-600 text-white shadow-md transition-all active:scale-90 flex items-center justify-center',
-                    !messageText.trim() && 'opacity-0 scale-50 pointer-events-none'
+                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white shadow-md transition-all active:scale-90',
+                    !messageText.trim() &&
+                      'pointer-events-none scale-50 opacity-0'
                   )}
                   disabled={!messageText.trim()}
                 >
@@ -341,35 +358,46 @@ export function StudentChat() {
             <h3 className='mb-2 text-xl font-bold text-foreground'>
               Welcome to Lingua Chat
             </h3>
-            <p className='max-w-[320px] text-sm text-muted-foreground mb-8'>
-              Select a conversation from the left to start messaging, or quickly reach out to our team:
+            <p className='mb-8 max-w-[320px] text-sm text-muted-foreground'>
+              Select a conversation from the left to start messaging, or quickly
+              reach out to our team:
             </p>
-            <div className='grid grid-cols-2 gap-4 w-full max-w-sm'>
-              <Button 
-                variant='outline' 
-                className='h-24 flex flex-col gap-2 rounded-2xl border-dashed border-2'
+            <div className='grid w-full max-w-sm grid-cols-2 gap-4'>
+              <Button
+                variant='outline'
+                className='flex h-24 flex-col gap-2 rounded-2xl border-2 border-dashed'
                 onClick={() => {
                   setActiveCategory('admin')
-                  const admin = conversations.find(c => c.participant.toLowerCase().includes('support') || c.participant.toLowerCase().includes('bot'))
+                  const admin = conversations.find(
+                    (c) =>
+                      c.participant.toLowerCase().includes('support') ||
+                      c.participant.toLowerCase().includes('bot')
+                  )
                   if (admin) setSelectedConvoId(admin.id)
                 }}
               >
-                <div className='h-8 w-8 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 dark:bg-rose-900/30 dark:text-rose-400'>
-                   <Plus size={18} />
+                <div className='flex h-8 w-8 items-center justify-center rounded-full bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400'>
+                  <Plus size={18} />
                 </div>
                 Message Admin
               </Button>
-              <Button 
-                variant='outline' 
-                className='h-24 flex flex-col gap-2 rounded-2xl border-dashed border-2'
+              <Button
+                variant='outline'
+                className='flex h-24 flex-col gap-2 rounded-2xl border-2 border-dashed'
                 onClick={() => {
                   setActiveCategory('teacher')
-                  const firstTeacher = conversations.find(c => !(c.participant.toLowerCase().includes('support') || c.participant.toLowerCase().includes('bot')))
+                  const firstTeacher = conversations.find(
+                    (c) =>
+                      !(
+                        c.participant.toLowerCase().includes('support') ||
+                        c.participant.toLowerCase().includes('bot')
+                      )
+                  )
                   if (firstTeacher) setSelectedConvoId(firstTeacher.id)
                 }}
               >
-                <div className='h-8 w-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'>
-                   <Plus size={18} />
+                <div className='flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'>
+                  <Plus size={18} />
                 </div>
                 Message Teacher
               </Button>

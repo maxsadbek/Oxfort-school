@@ -1,5 +1,5 @@
-import { useEffect, useRef, useCallback } from 'react'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useCallback, useEffect, useRef } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/api/client'
 import { NOTIFICATIONS } from '@/constants/apiEndPoints'
 
@@ -19,8 +19,7 @@ export const useStudentNotificationsList = (
   const { enabled = true } = options
   return useQuery({
     queryKey: ['student', 'notifications'],
-    queryFn: () =>
-      apiClient.get<StudentNotificationAPI[]>(NOTIFICATIONS.MY),
+    queryFn: () => apiClient.get<StudentNotificationAPI[]>(NOTIFICATIONS.MY),
     enabled,
     staleTime: 10_000,
     refetchInterval: 30_000,
@@ -30,9 +29,7 @@ export const useStudentNotificationsList = (
 
 // ─── UNREAD COUNT ─────────────────────────────────────────────────────────────
 
-export const useStudentUnreadCount = (
-  options: { enabled?: boolean } = {}
-) => {
+export const useStudentUnreadCount = (options: { enabled?: boolean } = {}) => {
   const { enabled = true } = options
   return useQuery({
     queryKey: ['student', 'notifications', 'unread-count'],
@@ -57,12 +54,23 @@ export const useStudentMarkAsRead = () => {
 
     // API javobini kutmasdan UI ni darhol yangilaymiz
     onMutate: async (id: number) => {
-      await queryClient.cancelQueries({ queryKey: ['student', 'notifications'] })
-      await queryClient.cancelQueries({ queryKey: ['student', 'notifications', 'unread-count'] })
+      await queryClient.cancelQueries({
+        queryKey: ['student', 'notifications'],
+      })
+      await queryClient.cancelQueries({
+        queryKey: ['student', 'notifications', 'unread-count'],
+      })
 
       // Oldingi holatni saqlaymiz (rollback uchun)
-      const prevList = queryClient.getQueryData<StudentNotificationAPI[]>(['student', 'notifications'])
-      const prevCount = queryClient.getQueryData<{ unread_count: number }>(['student', 'notifications', 'unread-count'])
+      const prevList = queryClient.getQueryData<StudentNotificationAPI[]>([
+        'student',
+        'notifications',
+      ])
+      const prevCount = queryClient.getQueryData<{ unread_count: number }>([
+        'student',
+        'notifications',
+        'unread-count',
+      ])
 
       // Optimistik yangilash — list
       queryClient.setQueryData<StudentNotificationAPI[]>(
@@ -88,7 +96,10 @@ export const useStudentMarkAsRead = () => {
         queryClient.setQueryData(['student', 'notifications'], context.prevList)
       }
       if (context?.prevCount) {
-        queryClient.setQueryData(['student', 'notifications', 'unread-count'], context.prevCount)
+        queryClient.setQueryData(
+          ['student', 'notifications', 'unread-count'],
+          context.prevCount
+        )
       }
     },
 
@@ -109,11 +120,22 @@ export const useStudentMarkAllRead = () => {
       apiClient.post<{ updated: number }>(NOTIFICATIONS.MARK_ALL_READ),
 
     onMutate: async () => {
-      await queryClient.cancelQueries({ queryKey: ['student', 'notifications'] })
-      await queryClient.cancelQueries({ queryKey: ['student', 'notifications', 'unread-count'] })
+      await queryClient.cancelQueries({
+        queryKey: ['student', 'notifications'],
+      })
+      await queryClient.cancelQueries({
+        queryKey: ['student', 'notifications', 'unread-count'],
+      })
 
-      const prevList = queryClient.getQueryData<StudentNotificationAPI[]>(['student', 'notifications'])
-      const prevCount = queryClient.getQueryData<{ unread_count: number }>(['student', 'notifications', 'unread-count'])
+      const prevList = queryClient.getQueryData<StudentNotificationAPI[]>([
+        'student',
+        'notifications',
+      ])
+      const prevCount = queryClient.getQueryData<{ unread_count: number }>([
+        'student',
+        'notifications',
+        'unread-count',
+      ])
 
       // Hammasini o'qilgan deb belgilaymiz
       queryClient.setQueryData<StudentNotificationAPI[]>(
@@ -133,7 +155,10 @@ export const useStudentMarkAllRead = () => {
         queryClient.setQueryData(['student', 'notifications'], context.prevList)
       }
       if (context?.prevCount) {
-        queryClient.setQueryData(['student', 'notifications', 'unread-count'], context.prevCount)
+        queryClient.setQueryData(
+          ['student', 'notifications', 'unread-count'],
+          context.prevCount
+        )
       }
     },
 
@@ -157,14 +182,21 @@ export const useStudentDeleteNotifications = () => {
       // return apiClient.delete(NOTIFICATIONS.BULK_DELETE, { data: { ids } })
       //
       // Hozircha parallel (bir vaqtda) yuboramiz — ketma-ket emas:
-      return Promise.all(ids.map((id) => apiClient.delete<void>(NOTIFICATIONS.DELETE(id))))
+      return Promise.all(
+        ids.map((id) => apiClient.delete<void>(NOTIFICATIONS.DELETE(id)))
+      )
     },
 
     // Optimistik — API javobini kutmasdan UI dan o'chirib qo'yamiz
     onMutate: async (ids: number[]) => {
-      await queryClient.cancelQueries({ queryKey: ['student', 'notifications'] })
+      await queryClient.cancelQueries({
+        queryKey: ['student', 'notifications'],
+      })
 
-      const prevList = queryClient.getQueryData<StudentNotificationAPI[]>(['student', 'notifications'])
+      const prevList = queryClient.getQueryData<StudentNotificationAPI[]>([
+        'student',
+        'notifications',
+      ])
 
       queryClient.setQueryData<StudentNotificationAPI[]>(
         ['student', 'notifications'],
@@ -190,7 +222,10 @@ export const useStudentDeleteNotifications = () => {
 
 function getWsBaseUrl(): string {
   const httpBase = import.meta.env.VITE_API_BASE_URL || ''
-  if (httpBase && (httpBase.startsWith('http://') || httpBase.startsWith('https://'))) {
+  if (
+    httpBase &&
+    (httpBase.startsWith('http://') || httpBase.startsWith('https://'))
+  ) {
     return httpBase
       .replace(/\/+$/, '')
       .replace(/^http:/, 'ws:')
@@ -203,7 +238,7 @@ function getWsBaseUrl(): string {
 function getAccessToken(): string {
   if (typeof window === 'undefined') return ''
 
-  const sessionToken = sessionStorage.getItem('linguapro_access_token')
+  const sessionToken = sessionStorage.getItem('oxfortschool_access_token')
   if (sessionToken) return sessionToken
 
   const localToken = localStorage.getItem('access_token')
@@ -236,7 +271,9 @@ export const useNotificationWebSocket = (
 
   const invalidateNotifications = useCallback(() => {
     queryClient.refetchQueries({ queryKey: ['student', 'notifications'] })
-    queryClient.refetchQueries({ queryKey: ['student', 'notifications', 'unread-count'] })
+    queryClient.refetchQueries({
+      queryKey: ['student', 'notifications', 'unread-count'],
+    })
   }, [queryClient])
 
   const connect = useCallback(() => {
@@ -245,7 +282,8 @@ export const useNotificationWebSocket = (
       wsRef.current &&
       (wsRef.current.readyState === WebSocket.CONNECTING ||
         wsRef.current.readyState === WebSocket.OPEN)
-    ) return
+    )
+      return
 
     const token = getAccessToken()
     if (!token) return
@@ -273,7 +311,10 @@ export const useNotificationWebSocket = (
         if (event.code >= 4000) return
 
         if (reconnectAttemptRef.current < MAX_RECONNECT_ATTEMPTS) {
-          const delay = Math.min(30_000 * Math.pow(2, reconnectAttemptRef.current), 300_000)
+          const delay = Math.min(
+            30_000 * Math.pow(2, reconnectAttemptRef.current),
+            300_000
+          )
           reconnectAttemptRef.current += 1
           reconnectTimerRef.current = setTimeout(connect, delay)
         }

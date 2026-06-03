@@ -158,7 +158,7 @@ function formatRelativeTime(iso: string): string {
 
 const getStoredUser = () => {
   if (typeof window === 'undefined') return null
-  const raw = sessionStorage.getItem('linguapro_user')
+  const raw = sessionStorage.getItem('oxfortschool_user')
   if (!raw) return null
   try {
     return JSON.parse(raw) as Partial<StudentProfile>
@@ -247,7 +247,8 @@ export const useStudentDashboard = () => {
 
       // Uy vazifalari statistikasi
       const totalHomework = homework?.length ?? 0
-      const submittedHomework = homework?.filter(h => h.is_submitted || !!h.submitted_at).length ?? 0
+      const submittedHomework =
+        homework?.filter((h) => h.is_submitted || !!h.submitted_at).length ?? 0
       const unsubmittedHomework = homework?.length - submittedHomework ?? 0
 
       // Dars kunlari ma'lumotlari
@@ -297,7 +298,7 @@ export const useStudentDashboard = () => {
           {
             title: 'Topshirilgan vazifalar',
             value: `${submittedHomework} / ${totalHomework}`,
-          }
+          },
         ],
         quickActions: [
           {

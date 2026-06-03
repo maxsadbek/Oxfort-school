@@ -1,55 +1,21 @@
+import { CustomLogo } from '@/assets/custom-logo'
 import {
   AudioWaveform,
   Book,
   BookOpen,
-  CalendarDays,
   ClipboardCheck,
-  ClipboardList,
   GalleryVerticalEnd,
   GraduationCap,
   LayoutDashboard,
   MessageSquare,
   ScrollText,
   User,
-  Users,
+  Users
 } from 'lucide-react'
-import { CustomLogo } from '@/assets/custom-logo'
 import { type SidebarData } from '../types'
 
-export const adminProfileStorageKey = 'linguapro_admin_profile'
-export type SidebarRole = 'admin' | 'teacher' | 'student'
-
-export const studentSidebarData: SidebarData = {
-  user: {
-    name: 'Talaba',
-    avatar: '/avatars/shadcn.jpg',
-  },
-  teams: [
-    {
-      name: 'LinguaPro Talaba',
-      logo: CustomLogo,
-      plan: 'TALABA PORTALI',
-    },
-  ],
-  navGroups: [
-    {
-      title: 'Ish maydoni',
-      items: [
-        { title: 'Dashboard', url: '/student', icon: LayoutDashboard },
-        { title: 'Dars jadvali', url: '/student/schedule', icon: CalendarDays },
-        {
-          title: 'Uy vazifalari',
-          url: '/student/homework',
-          icon: ClipboardList,
-        },
-        { title: 'Xabarlar', url: '/student/messages', icon: MessageSquare },
-        { title: 'Chatlar', url: '/student-chats', icon: MessageSquare },
-        { title: 'Mening guruhim', url: '/student/groups', icon: BookOpen },
-        { title: 'Profil', url: '/student/profile', icon: User },
-      ],
-    },
-  ],
-}
+export const adminProfileStorageKey = 'oxfortschool_admin_profile'
+export type SidebarRole = 'admin' | 'teacher'
 
 export const adminSidebarData: SidebarData = {
   user: {
@@ -58,7 +24,7 @@ export const adminSidebarData: SidebarData = {
   },
   teams: [
     {
-      name: 'LinguaPro Admin',
+      name: 'Oxfort School Admin',
       logo: CustomLogo,
       plan: 'MANAGEMENT CONSOLE',
     },
@@ -160,7 +126,7 @@ export const roleSidebarData: Record<SidebarRole, SidebarData> = {
     user: teacherSidebarData.user,
     teams: [
       {
-        name: 'LinguaPro Teacher',
+        name: 'Oxfort School Teacher',
         logo: CustomLogo,
         plan: 'TEACHER PORTAL',
       },
@@ -186,5 +152,4 @@ export const roleSidebarData: Record<SidebarRole, SidebarData> = {
       },
     ],
   },
-  student: studentSidebarData,
 }

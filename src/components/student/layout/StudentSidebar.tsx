@@ -8,9 +8,8 @@ import {
   User,
 } from 'lucide-react'
 import { CustomLogo } from '@/assets/custom-logo'
-import { NavGroup } from '@/components/layout/nav-group'
-import { NavUser } from '@/components/layout/nav-user'
-import { TeamSwitcher } from '@/components/layout/team-switcher'
+import { useLayout } from '@/context/layout-provider'
+import { useStudentProfile } from '@/hooks/student/useStudentPortal'
 import {
   Sidebar,
   SidebarContent,
@@ -18,8 +17,9 @@ import {
   SidebarHeader,
   SidebarRail,
 } from '@/components/ui/sidebar'
-import { useLayout } from '@/context/layout-provider'
-import { useStudentProfile } from '@/hooks/student/useStudentPortal'
+import { NavGroup } from '@/components/layout/nav-group'
+import { NavUser } from '@/components/layout/nav-user'
+import { TeamSwitcher } from '@/components/layout/team-switcher'
 
 const AVATAR_STORAGE_KEY = 'student_avatar'
 
@@ -57,7 +57,7 @@ export function StudentSidebar() {
 
     return {
       name: profile?.full_name || 'Student',
-      email: profile?.username || 'student@linguapro.com',
+      email: profile?.username || 'student@oxfortschool.com',
       avatar,
     }
   }, [profile])
@@ -65,7 +65,7 @@ export function StudentSidebar() {
   const teams = useMemo(
     () => [
       {
-        name: 'LinguaPro Student',
+        name: 'Oxfort School Student',
         logo: CustomLogo,
         plan: 'LEARNING PORTAL',
       },

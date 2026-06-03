@@ -15,7 +15,7 @@ export const teachersData: Teacher[] = [
   {
     id: 1,
     name: 'John Doe',
-    email: 'john.doe@linguapro.com',
+    email: 'john.doe@oxfortschool.com',
     phone: '+998 90 123 45 67',
     subject: 'Web Development',
     experience: '5 yil',
@@ -27,7 +27,7 @@ export const teachersData: Teacher[] = [
   {
     id: 2,
     name: 'Jane Smith',
-    email: 'jane.smith@linguapro.com',
+    email: 'jane.smith@oxfortschool.com',
     phone: '+998 90 234 56 78',
     subject: 'Mobile Development',
     experience: '3 yil',
@@ -39,7 +39,7 @@ export const teachersData: Teacher[] = [
   {
     id: 3,
     name: 'Mike Johnson',
-    email: 'mike.johnson@linguapro.com',
+    email: 'mike.johnson@oxfortschool.com',
     phone: '+998 90 345 67 89',
     subject: 'Data Science',
     experience: '7 yil',
@@ -51,7 +51,7 @@ export const teachersData: Teacher[] = [
   {
     id: 4,
     name: 'Sarah Wilson',
-    email: 'sarah.wilson@linguapro.com',
+    email: 'sarah.wilson@oxfortschool.com',
     phone: '+998 90 456 78 90',
     subject: 'UI/UX Design',
     experience: '4 yil',
@@ -63,7 +63,7 @@ export const teachersData: Teacher[] = [
   {
     id: 5,
     name: 'David Brown',
-    email: 'david.brown@linguapro.com',
+    email: 'david.brown@oxfortschool.com',
     phone: '+998 90 567 89 01',
     subject: 'DevOps',
     experience: '6 yil',
@@ -75,7 +75,7 @@ export const teachersData: Teacher[] = [
   {
     id: 6,
     name: 'Emily Davis',
-    email: 'emily.davis@linguapro.com',
+    email: 'emily.davis@oxfortschool.com',
     phone: '+998 90 678 90 12',
     subject: 'Backend Development',
     experience: '8 yil',

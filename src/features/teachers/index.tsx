@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import type { Group } from '@/api/service/teacher/group.type'
 import type { Student } from '@/data/groups-data'
 import {
   Calendar,
@@ -12,6 +11,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react'
+import type { Group } from '@/api/service/teacher/group.type'
 import { useAdminGroups } from '@/hooks/admin/groups/useAdminGroups'
 import { useAdminTeachers } from '@/hooks/admin/teachers/useAdminTeachers'
 import { Button } from '@/components/ui/button'
@@ -531,10 +531,12 @@ export default function TeachersPage() {
       id: group.id,
       name: group.name,
       teacher: group.teacher_name || selectedTeacherForGroups?.name || '',
-      schedule:
-        [weekDays, `${group.start_time?.slice(0, 5) || ''}-${group.end_time?.slice(0, 5) || ''}`]
-          .filter(Boolean)
-          .join(' '),
+      schedule: [
+        weekDays,
+        `${group.start_time?.slice(0, 5) || ''}-${group.end_time?.slice(0, 5) || ''}`,
+      ]
+        .filter(Boolean)
+        .join(' '),
       students: group.students?.length ?? 0,
       room: '-',
       description: group.status,
@@ -1083,7 +1085,7 @@ export default function TeachersPage() {
                       <p
                         style={{ color: '#64748b', fontSize: 14, marginTop: 4 }}
                       >
-                        LinguaPro qualified teachers management panel
+                        Oxfort School qualified teachers management panel
                       </p>
                     </div>
                     <Button
@@ -2211,7 +2213,7 @@ export default function TeachersPage() {
                       email: e.target.value,
                     }))
                   }
-                  placeholder='example@linguapro.uz'
+                  placeholder='example@oxfortschool.uz'
                 />
               </div>
 
@@ -2550,7 +2552,7 @@ export default function TeachersPage() {
                       email: e.target.value,
                     }))
                   }
-                  placeholder='example@linguapro.uz'
+                  placeholder='example@oxfortschool.uz'
                 />
               </div>
 

@@ -1,9 +1,9 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import {
+  BookOpen,
+  ClipboardCheck,
   LayoutDashboard,
   Users,
-  ClipboardCheck,
-  BookOpen,
   X,
 } from 'lucide-react'
 
@@ -42,7 +42,6 @@ export function TeacherSidebar({ isOpen, setIsOpen }: TeacherSidebarProps) {
 
   return (
     <>
-    
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
@@ -53,7 +52,7 @@ export function TeacherSidebar({ isOpen, setIsOpen }: TeacherSidebarProps) {
       <aside className='sticky top-0 hidden h-screen w-64 flex-col gap-2 border-r border-slate-200/50 bg-slate-50 p-4 md:flex'>
         <div className='mb-4 px-4 py-6'>
           <h1 className='font-headline text-lg font-black tracking-tight text-rose-700 uppercase'>
-            LinguaPro
+            Oxfort School
           </h1>
           <p className='mt-1 text-[10px] font-bold tracking-[0.2em] text-slate-400 uppercase'>
             Teacher Portal
@@ -99,7 +98,7 @@ export function TeacherSidebar({ isOpen, setIsOpen }: TeacherSidebarProps) {
         <div className='mb-4 flex items-center justify-between px-4 py-6'>
           <div>
             <h1 className='font-headline text-lg font-black tracking-tight text-rose-700 uppercase'>
-              LinguaPro
+              Oxfort School
             </h1>
             <p className='mt-1 text-[10px] font-bold tracking-[0.2em] text-slate-400 uppercase'>
               Teacher Portal

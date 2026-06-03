@@ -1,5 +1,5 @@
-import { create } from 'zustand'
 import { getCookie, removeCookie, setCookie } from '@/lib/cookies'
+import { create } from 'zustand'
 
 const ACCESS_TOKEN = 'thisisjustarandomstring'
 
@@ -26,7 +26,7 @@ const getInitialUser = (): AuthUser | null => {
   if (typeof window === 'undefined') return null
 
   try {
-    const storedUser = sessionStorage.getItem('linguapro_user')
+    const storedUser = sessionStorage.getItem('oxfortschool_user')
     if (storedUser) {
       const user = JSON.parse(storedUser)
       return {
@@ -48,7 +48,7 @@ const getInitialToken = (): string => {
   if (typeof window === 'undefined') return ''
 
   try {
-    const sessionToken = sessionStorage.getItem('linguapro_access_token')
+    const sessionToken = sessionStorage.getItem('oxfortschool_access_token')
     if (sessionToken) return sessionToken
 
     const cookieState = getCookie(ACCESS_TOKEN)
@@ -81,8 +81,8 @@ export const useAuthStore = create<AuthState>()((set) => {
       reset: () =>
         set((state) => {
           removeCookie(ACCESS_TOKEN)
-          sessionStorage.removeItem('linguapro_user')
-          sessionStorage.removeItem('linguapro_access_token')
+          sessionStorage.removeItem('oxfortschool_user')
+          sessionStorage.removeItem('oxfortschool_access_token')
           return {
             ...state,
             auth: { ...state.auth, user: null, accessToken: '' },

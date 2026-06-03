@@ -1,6 +1,6 @@
 import type { AppUserRole } from './auth-role'
 
-const LOGIN_SUCCESS_TOAST_KEY = 'linguapro_login_success_toast'
+const LOGIN_SUCCESS_TOAST_KEY = 'oxfortschool_login_success_toast'
 
 type LoginSuccessToastPayload = {
   role: AppUserRole | null

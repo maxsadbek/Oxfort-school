@@ -1,19 +1,19 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
-import { getSessionUserRole } from '@/lib/auth-role'
-import { getCookie } from '@/lib/cookies'
-import { cn } from '@/lib/utils'
-import { LayoutProvider } from '@/context/layout-provider'
-import { SearchProvider } from '@/context/search-provider'
 import { AppSidebar } from '@/components/layout/app-sidebar'
 import { DashboardNavbar } from '@/components/layout/dashboard-navbar'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
+import { LayoutProvider } from '@/context/layout-provider'
+import { SearchProvider } from '@/context/search-provider'
+import { getSessionUserRole } from '@/lib/auth-role'
+import { getCookie } from '@/lib/cookies'
+import { cn } from '@/lib/utils'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_authenticated/teacher-dashboard')({
   beforeLoad: () => {
     const role = getSessionUserRole()
     if (!role) throw redirect({ to: '/sign-in' })
     if (role === 'admin') throw redirect({ to: '/admin-dashboard' })
-    if (role !== 'teacher') throw redirect({ to: '/student' })
+    if (role !== 'teacher') throw redirect({ to: '/sign-in' })
   },
   component: TeacherDashboardLayout,
 })

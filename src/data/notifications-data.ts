@@ -33,7 +33,7 @@ export const mockNotifications: Notification[] = [
     id: '2',
     title: 'Tizim yangilanishi',
     message:
-      "LinguaPro tizimi yangilangan. Yangi funksiyalar qo'shildi: E'lonlar, Bildirishlar va yaxshilangan chat.",
+      "Oxfort School tizimi yangilangan. Yangi funksiyalar qo'shildi: E'lonlar, Bildirishlar va yaxshilangan chat.",
     type: 'info',
     priority: 'medium',
     recipient: 'all',

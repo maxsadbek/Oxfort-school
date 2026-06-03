@@ -1,7 +1,10 @@
 export type AppUserRole = 'admin' | 'teacher' | 'student' | 'user'
 
 function cleanRoleValue(role: string) {
-  return role.trim().toLowerCase().replace(/[\s-]+/g, '_')
+  return role
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, '_')
 }
 
 export function normalizeUserRole(role: unknown): AppUserRole | null {
@@ -21,7 +24,11 @@ export function normalizeUserRole(role: unknown): AppUserRole | null {
     return 'admin'
   }
 
-  if (value === 'teacher' || value === 'role_teacher' || value.includes('teacher')) {
+  if (
+    value === 'teacher' ||
+    value === 'role_teacher' ||
+    value.includes('teacher')
+  ) {
     return 'teacher'
   }
 
@@ -49,7 +56,7 @@ export function getDefaultRouteForRole(role: AppUserRole | null) {
 export function getSessionUserRole(): AppUserRole | null {
   if (typeof window === 'undefined') return null
 
-  const raw = sessionStorage.getItem('linguapro_user')
+  const raw = sessionStorage.getItem('oxfortschool_user')
   if (!raw) return null
 
   try {

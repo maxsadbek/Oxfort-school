@@ -5,7 +5,7 @@ export type AuthUserHint = {
   phone: string
 }
 
-const HINT_KEY = 'linguapro_forgot_hint'
+const HINT_KEY = 'oxfortschool_forgot_hint'
 
 export function saveAuthUserHint(user: {
   username?: string
@@ -28,7 +28,7 @@ export function readAuthUserHint(): AuthUserHint | null {
     const raw =
       localStorage.getItem(HINT_KEY) ??
       localStorage.getItem('user') ??
-      sessionStorage.getItem('linguapro_user')
+      sessionStorage.getItem('oxfortschool_user')
     if (!raw) return null
 
     const parsed = JSON.parse(raw) as Partial<AuthUserHint> & {

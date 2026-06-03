@@ -657,7 +657,7 @@ export const TeacherModal = ({
             <FormField
               label='Email Address'
               type='email'
-              placeholder='example@linguapro.uz'
+              placeholder='example@oxfortschool.uz'
               value={formData.email}
               onChange={(v) => handleInputChange('email', v)}
               required

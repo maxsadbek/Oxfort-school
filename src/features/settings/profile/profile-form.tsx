@@ -124,14 +124,14 @@ export function ProfileForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value='admin@linguapro.uz'>
-                    admin@linguapro.uz
+                  <SelectItem value='admin@oxfortschool.uz'>
+                    admin@oxfortschool.uz
                   </SelectItem>
-                  <SelectItem value='support@linguapro.uz'>
-                    support@linguapro.uz
+                  <SelectItem value='support@oxfortschool.uz'>
+                    support@oxfortschool.uz
                   </SelectItem>
-                  <SelectItem value='info@linguapro.uz'>
-                    info@linguapro.uz
+                  <SelectItem value='info@oxfortschool.uz'>
+                    info@oxfortschool.uz
                   </SelectItem>
                 </SelectContent>
               </Select>
